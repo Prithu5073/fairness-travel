@@ -1,0 +1,59 @@
+RESULTS DIGEST (one-year label; mean over 10 seeds; 95% bootstrap CI)
+
+A: Broward 2013 hold-out: base rate Black 0.292, White 0.207
+  Logistic regression            EOD 0.257 [0.243, 0.289]  acc 0.625 [0.616, 0.633]  AUC 0.691 [0.681, 0.701]  bal.acc 0.637  FPR B/W 0.490/0.253  TPR B/W 0.735/0.512
+  Exponentiated gradient (EO)    EOD 0.179 [0.168, 0.211]  acc 0.605 [0.596, 0.613]  AUC 0.630 [0.620, 0.640]  bal.acc 0.625  FPR B/W 0.491/0.316  TPR B/W 0.709/0.576
+  Adversarial debiasing (EO)     EOD 0.183 [0.170, 0.217]  acc 0.598 [0.590, 0.607]  AUC 0.656 [0.645, 0.667]  bal.acc 0.617  FPR B/W 0.489/0.330  TPR B/W 0.702/0.554
+  MLP, no adversary (α = 0)      EOD 0.244 [0.231, 0.281]  acc 0.620 [0.612, 0.629]  AUC 0.685 [0.675, 0.696]  bal.acc 0.642  FPR B/W 0.498/0.275  TPR B/W 0.755/0.543
+
+T: Broward 2014: base rate Black 0.271, White 0.196
+  Logistic regression            EOD 0.196 [0.160, 0.265]  acc 0.647 [0.633, 0.661]  AUC 0.696 [0.677, 0.714]  bal.acc 0.643  FPR B/W 0.425/0.257  TPR B/W 0.705/0.509
+  Exponentiated gradient (EO)    EOD 0.150 [0.114, 0.213]  acc 0.630 [0.617, 0.643]  AUC 0.640 [0.624, 0.657]  bal.acc 0.631  FPR B/W 0.423/0.306  TPR B/W 0.684/0.534
+  Adversarial debiasing (EO)     EOD 0.137 [0.104, 0.199]  acc 0.628 [0.615, 0.641]  AUC 0.674 [0.656, 0.693]  bal.acc 0.632  FPR B/W 0.423/0.317  TPR B/W 0.686/0.550
+  MLP, no adversary (α = 0)      EOD 0.179 [0.149, 0.241]  acc 0.635 [0.622, 0.649]  AUC 0.693 [0.674, 0.711]  bal.acc 0.644  FPR B/W 0.444/0.286  TPR B/W 0.722/0.545
+
+B: Georgia NIJ test: base rate Black 0.315, White 0.281
+  Logistic regression            EOD 0.020 [0.011, 0.037]  acc 0.391 [0.384, 0.397]  AUC 0.629 [0.616, 0.642]  bal.acc 0.549  FPR B/W 0.857/0.836  TPR B/W 0.946/0.946
+  Exponentiated gradient (EO)    EOD 0.021 [0.015, 0.038]  acc 0.392 [0.386, 0.398]  AUC 0.534 [0.526, 0.541]  bal.acc 0.535  FPR B/W 0.818/0.834  TPR B/W 0.889/0.906
+  Adversarial debiasing (EO)     EOD 0.026 [0.022, 0.037]  acc 0.394 [0.388, 0.400]  AUC 0.587 [0.576, 0.599]  bal.acc 0.537  FPR B/W 0.819/0.826  TPR B/W 0.893/0.903
+  MLP, no adversary (α = 0)      EOD 0.024 [0.015, 0.037]  acc 0.390 [0.384, 0.396]  AUC 0.618 [0.607, 0.630]  bal.acc 0.545  FPR B/W 0.853/0.834  TPR B/W 0.933/0.938
+
+Primary tests (Holm-adjusted):
+  H1 (RQ1): ΔEOD_A = EOD_A(adv) − EOD_A(LR) < 0: est -0.073 [-0.096, -0.049], p_raw=0.0010, p_Holm=0.0050, reject=True
+  H2 (RQ2): Δplace = EOD_B(adv) − EOD_A(adv) > 0 and accuracy drop > 0: est -0.158 [-0.189, -0.140], p_raw=1.0000, p_Holm=1.0000, reject=False
+  H3 (RQ3): D_place = G_B − G_A < 0: est -0.079 [-0.105, -0.052], p_raw=0.0010, p_Holm=0.0050, reject=True
+  RQ2-T: Δtime = EOD_T(adv) − EOD_A(adv) ≠ 0: est -0.046 [-0.096, +0.010], p_raw=0.0919, p_Holm=0.2757, reject=False
+  RQ3-T: D_time = G_T − G_A ≠ 0: est -0.015 [-0.047, +0.024], p_raw=0.4535, p_Holm=0.9071, reject=False
+  H2 accuracy-drop component: +0.204 [+0.194, +0.214]
+
+Secondary tests, selection-rate-matched threshold (Holm-adjusted):
+  H1 (RQ1): ΔEOD_A = EOD_A(adv) − EOD_A(LR) < 0: est -0.068 [-0.093, -0.048], p_raw=0.0010, p_Holm=0.0050, reject=True
+  H2 (RQ2): Δplace = EOD_B(adv) − EOD_A(adv) > 0 and accuracy drop > 0: est -0.151 [-0.180, -0.130], p_raw=1.0000, p_Holm=1.0000, reject=False
+  H3 (RQ3): D_place = G_B − G_A < 0: est -0.060 [-0.095, -0.036], p_raw=0.0010, p_Holm=0.0050, reject=True
+  RQ2-T: Δtime = EOD_T(adv) − EOD_A(adv) ≠ 0: est -0.044 [-0.091, +0.010], p_raw=0.1119, p_Holm=0.3357, reject=False
+  RQ3-T: D_time = G_T − G_A ≠ 0: est -0.010 [-0.044, +0.023], p_raw=0.5175, p_Holm=1.0000, reject=False
+  H2 accuracy-drop component (matched): +0.044 [+0.032, +0.056]
+  A: Broward 2013 hold-out matched rule: LR EOD 0.252, flag 0.44; EG EOD 0.133, flag 0.60; ADV EOD 0.184, flag 0.47; MLP EOD 0.244, flag 0.46
+  T: Broward 2014 matched rule: LR EOD 0.198, flag 0.45; EG EOD 0.080, flag 0.70; ADV EOD 0.140, flag 0.47; MLP EOD 0.178, flag 0.47
+  B: Georgia NIJ test matched rule: LR EOD 0.041, flag 0.47; EG EOD 0.027, flag 0.75; ADV EOD 0.033, flag 0.49; MLP EOD 0.031, flag 0.49
+
+Retention / local retraining:
+                                        0                    1
+target                    T: Broward 2014  B: Georgia NIJ test
+gain_source_G_A                     0.073                0.073
+gain_target_G_k                     0.059               -0.005
+difference_G_k_minus_G_A           -0.015               -0.079
+diff_ci_low                        -0.047               -0.105
+diff_ci_high                        0.024               -0.052
+retention_rho                       0.797               -0.072
+rho_ci_low                          0.446               -0.329
+rho_ci_high                           1.4                0.124
+source_gain_ci_low                  0.049                0.049
+source_gain_ci_high                 0.096                0.096
+transferred_ADV_eod                 0.137                0.026
+local_LR_eod                        0.192                0.086
+local_ADV_eod                       0.145                0.043
+local_gain                          0.047                0.043
+local_ADV_accuracy                  0.641                0.569
+transferred_ADV_accuracy            0.628                0.394
+n_local_seeds                          10                    5
