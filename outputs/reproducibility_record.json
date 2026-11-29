@@ -1,0 +1,132 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "fairlearn": "0.15.0",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2"
+  },
+  "CFG": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "test_size": 0.3,
+    "val_size": 0.15,
+    "decision_rule": "balanced_cost",
+    "n_boot": 1000,
+    "boot_seed": 20261129,
+    "lr_Cs": [
+      0.001,
+      0.002848035868435802,
+      0.008111308307896872,
+      0.02310129700083159,
+      0.0657933224657568,
+      0.1873817422860383,
+      0.5336699231206307,
+      1.5199110829529332,
+      4.328761281083057,
+      12.32846739442066,
+      35.11191734215127,
+      100.0
+    ],
+    "eg_bound_grid": [
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "adv_hidden": 32,
+    "adv_lr": 0.001,
+    "adv_batch": 64,
+    "adv_epoch_grid": [
+      25,
+      50,
+      100
+    ],
+    "adv_alpha_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "auc_tolerance": 0.02,
+    "ece_bins": 10,
+    "primary_label": "one_year",
+    "r_nij_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "alpha_level": 0.05
+  },
+  "data_md5": {
+    "compas-scores.csv": "14c38b686ad790afcb8ef2ab4d585ed7",
+    "compas-scores-two-years.csv": "9165d40c400bba93a8cffece2b74622b",
+    "nij-challenge2021_full_dataset.csv": "3f5cd7885118bc519a1d8218551ed59d"
+  },
+  "n_features": 19,
+  "features": [
+    "male",
+    "age_band_18-22",
+    "age_band_23-27",
+    "age_band_28-32",
+    "age_band_33-37",
+    "age_band_38-42",
+    "age_band_43-47",
+    "age_band_48 or older",
+    "prior_band_0",
+    "prior_band_1",
+    "prior_band_2-3",
+    "prior_band_4-6",
+    "prior_band_7+",
+    "offence_Violent/Sex",
+    "offence_Violent/Non-Sex",
+    "offence_Property",
+    "offence_Drug",
+    "offence_Other",
+    "offence_Missing"
+  ],
+  "tables": [
+    "table_2_descriptives.csv",
+    "table_3_main_results_ci.csv",
+    "table_3a_point_estimates_mean_sd.csv",
+    "table_3b_frozen_vs_selection_matched.csv",
+    "table_4_primary_tests.csv",
+    "table_4b_tests_selection_matched.csv",
+    "table_5_retention_local_retraining.csv",
+    "table_6a_robustness_tests.csv",
+    "table_6b_robustness_point_estimates.csv",
+    "table_S1_flow.csv",
+    "table_S2_label_diagnostic.csv",
+    "table_S3_offence_crosswalk.csv",
+    "table_S4_tuning_decisions.csv",
+    "table_S5_secondary_contrasts.csv"
+  ],
+  "figures": [
+    "fig10_threshold_vs_score_transfer.png",
+    "fig1_study_design.png",
+    "fig2_label_selection_diagnostic.png",
+    "fig3_base_rates.png",
+    "fig4_main_results.png",
+    "fig5_error_rates_by_race.png",
+    "fig6_tradeoff_curves.png",
+    "fig7_calibration.png",
+    "fig8_seed_spread.png",
+    "fig9_gain_retention.png"
+  ]
+}
