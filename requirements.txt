@@ -1,0 +1,9 @@
+# Versions used for the reported run (Python 3.13). Google Colab already has most of these;
+# the notebook installs fairlearn==0.15.0 automatically if it is missing.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+fairlearn==0.15.0
+torch==2.15.0

@@ -1,0 +1,15 @@
+# Raw data: download from the original sources (see README); never commit it
+data/
+*.csv
+!outputs/tables/*.csv
+
+# Large intermediate files
+outputs/cache/
+*.pkl
+*.zip
+
+# Python / Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
