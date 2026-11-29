@@ -1,0 +1,16 @@
+file,step,n,n_2013,n_2014
+compas-scores.csv,Records in file,11757,6200.0,5557.0
+compas-scores.csv,Screened within ±30 days of arrest,9396,4945.0,4451.0
+compas-scores.csv,Matched case (is_recid ≠ −1),9395,4944.0,4451.0
+compas-scores.csv,Charge degree not 'O',9388,4940.0,4448.0
+compas-scores.csv,Valid COMPAS score text,9388,4940.0,4448.0
+compas-scores.csv,African-American or Caucasian,7925,4209.0,3716.0
+compas-scores-two-years.csv,Records in file,7214,5111.0,2103.0
+compas-scores-two-years.csv,Screened within ±30 days of arrest,6172,4345.0,1827.0
+compas-scores-two-years.csv,Matched case (is_recid ≠ −1),6172,4345.0,1827.0
+compas-scores-two-years.csv,Charge degree not 'O',6172,4345.0,1827.0
+compas-scores-two-years.csv,Valid COMPAS score text,6172,4345.0,1827.0
+compas-scores-two-years.csv,African-American or Caucasian,5278,3697.0,1581.0
+nij-challenge2021_full_dataset.csv,Records in file (all retained),25835,,
+nij-challenge2021_full_dataset.csv,NIJ training rows (Training_Sample = 1),18028,,
+nij-challenge2021_full_dataset.csv,NIJ test rows (Training_Sample = 0),7807,,

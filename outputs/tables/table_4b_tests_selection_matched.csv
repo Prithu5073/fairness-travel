@@ -1,0 +1,6 @@
+analysis,test,estimate,ci_low,ci_high,p_raw,p_holm,reject_at_0.05
+"Secondary: frozen scores, selection-rate-matched threshold",H1 (RQ1): ΔEOD_A = EOD_A(adv) − EOD_A(LR) < 0,-0.07010349995813023,-0.09725482251639819,-0.049570538014319446,0.000999000999000999,0.004995004995004995,True
+"Secondary: frozen scores, selection-rate-matched threshold",H2 (RQ2): Δplace = EOD_B(adv) − EOD_A(adv) > 0 and accuracy drop > 0,-0.1506581888516128,-0.17854428200692243,-0.12708400198101288,1.0,1.0,False
+"Secondary: frozen scores, selection-rate-matched threshold",H3 (RQ3): D_place = G_B − G_A < 0,-0.060790805743783975,-0.09837244483781253,-0.038498276450609964,0.000999000999000999,0.004995004995004995,True
+"Secondary: frozen scores, selection-rate-matched threshold",RQ2-T: Δtime = EOD_T(adv) − EOD_A(adv) ≠ 0,-0.04174382454008471,-0.08930573152782205,0.010762853456483314,0.13186813186813187,0.39560439560439564,False
+"Secondary: frozen scores, selection-rate-matched threshold",RQ3-T: D_time = G_T − G_A ≠ 0,-0.012710330236266415,-0.046120972901766484,0.019730817692616795,0.39760239760239763,0.7952047952047953,False
